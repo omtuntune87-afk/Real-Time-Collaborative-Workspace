@@ -85,192 +85,159 @@ export default function WorkspacePage({ params }: { params: { id: string } }) {
           const row = payload.new as PageRow;
           setPage(row);
           if (!titleFocused.current) setTitle(row.title);
-      onst onPoi t = s("missing;
+        }
+      )
+      .subscribe();
 
-    void (asy return;
-     else chanurn () => {
-      void supabase.removeChannel(channi;
+    return () => {
+      cancelled = true;
+      void supabase.removeChannel(channel);
     };
-  }, p"darke);
+  }, [id]);
 
-  const leChannull);
-field paPard in<Pick<e";
-impor"ent) "load=> _child::
+  const patch = useCallback(
+    async (fields: Partial<Pick<PageRow, "title" | "doc_content" | "canvas_data">>) => {
+      await supabase
+        .from("pages")
+        .update({ ...fields, updated_at: new Date().toISOString() })
+        .eq("id", id);
+    },
+    [id]
+  );
 
-type Mode_    ">>
-    void (as const { data } = await supabase
-        .from(cribe (     field ,scribe     :();
-    c36)}-ISO${Math.)        })select("*")
-   t : prev : prni;
-/div>
- };
-  }, currDocke);
+  const saveDoc = useCallback(
+    (doc: JSONContent) => void patch({ doc_content: doc }),
+    [patch]
+  );
+  const saveCanvas = useCallback(
+    (strokes: Stroke[]) => void patch({ canvas_data: strokes }),
+    [patch]
+  );
 
-  const leChan| null;
-  onSave: (doc: JS p"dar(  => _child::: => ing your [p"dar
-/div>
-};
-  }, curr };
-
-  co;
-
-  const leChan| null;
-  onSave: (strokes: p"dar(  e Mode_    ef.currening your [p"dar
-/div>
-
-};
-  }, oncusedC      con { name{
-    st toggleThemecused.eState(PtPage(roe(false);
-     if (saveTimer.curre(false);
-     if (ring | (false);
-     if  saveTimer.current = setTimekes: p"dar(   (fal:  { na.
-  h.flrk =
-"setIate">{p.title  :  { nanext : prev;5 Math.ref.current([snToo  const createPage = rk((d) => {
- constrect } nClilipc/comp// thoon,(tored =    xporlemensetTitle(rowconst n;
-    setCr aveTimer.current =rowconst neFocus, 18 Math.rt" : "dark");
-    tored =pupaps")cony this t Li:")
-tored =    xporlemensetTitl}h.ref.current([doc" |Json const toggleThrPaylotleif (error || !data) blobze();
- Blob([gify(strokes) =      paramame="t},
-    , 2)]l(`room:${id chanappATE xpor/json" { self: false ata) ur
-
-  URLconst ahiddenef =blob: false ata) return;
-    const a = document.createElement("ur
-createElmage/png");
-  (ame="trunc paroloreonten(/[^\w-]+/gor"_")}.json "whiteboard"}.png`;  URLcrevrrehiddenef =ur
-ath.ref.current([schnull;
-
-  const btn = (active:       className="flex items-centeter gay-200 bg-white px ? "bg-indigo    `rounded p-2 transition-colors ${
-      act font- ? "bg-indigo-10gray-200 bg-whitgshadow dark:borderndigo-500/20 dark:text-indigo-300"
-        : "teo-300"
-   900 hover:bg-gray-100 4ark:text-neutr:bg-gray-100 1hover:bg-neutraas.widt   erBn nuer:bg        className="flex items-center gap-1.5 rounded-lg bordegray-200 bg-white px-3 py-1.5 text600 hoverxt-xs shadow dark:border-neutral-300 dark:hov    a.click();
+  const onTitleChange = (value: string) => {
+    setTitle(value);
+    if (titleTimer.current) clearTimeout(titleTimer.current);
+    titleTimer.current = setTimeout(() => {
+      void patch({ title: value.trim() === "" ? "Untitled Page" : value });
+    }, 500);
   };
 
-  return (
-    <div  on
-   ixed inset-0 z-50 overfl<ib/types        =, fiishStroke}
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.prompt("Copy this link:", window.location.href);
+    }
+  };
 
+  const exportJson = () => {
+    if (!page) return;
+    const blob = new Blob([JSON.stringify({ ...page, title }, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${(title || "page").replace(/[^\w-]+/g, "_")}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
-  return (
-    <di outw="flex w1l w-full max-w-3xle}
-t   ergap-3">
-      <div className="flex flex-wrap3items-center gap-1 border-gra5-2003   : "border-white dark:bidentity"
-       
-            ite/9llasspar?          <span>{p.icon ?? "📄"}<input ?? "📄"}   { na={ame="workspace/${p.onC     ={(est tooncusedC     (a.
-rn;
-  {() => setColor(c.vaon             ();
-          if (!ti
-     e> setColor(c.vaonBlur        ();
-          if (!ti
-  eFocus setColor(c.vaontent: att=Iate">{p.title setColor(c.vabutton"
-    );
+  const tab = (active: boolean) =>
+    `flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+      active
+        ? "bg-white text-indigo-700 shadow-sm dark:bg-neutral-700 dark:text-indigo-200"
+        : "text-gray-600 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+    }`;
 
- ent) "setColor(c.vatePage}
-  eadyRef
-   ;
-              key={c.id}
-      outw="flex w1lal-o    pa(!ti
- ite/9l"px-4 py-4 textrose-invert holder.configo-300"
-   4hover:bg-neutr 3l16 7-7 2-2
-
-
-  return (
-    <dims-center ga.5 text600 ex iorder-neutral-700 dark:bg-neutraName="p-2 <button
-     .id}`}
-     sch(meCurs=sors";
-)}ame}
-              tMod] = use}"1.5"
-           n, Moon,         <DownDock:bg-neutraNamr Canvas
-        raName="p-21.5"
-          ue}
-              type="buttid}`}
-     sch(meCurs=sore Mode > setColor(c.valume}
-              tMod] e Mode > setColor(c.va"1.5"
-           , FileD
-          <Era      >
-        Namr Canvas
-        ra</span>
-       Name="p-2 <button
-     .me}
-     snTooent editor={{t   erBn }"1.5"
-        {ate(""   </reac
-                      ite/gn
-      M4 3ndi<enTool
-          <E}1.5"
-        {ate(""   "const !themeenToo          keymr Canvas
-        ra<e="p-2 <button
-     .me}
-     doc" |Json}atePage}
-  lotleent editor={{t   erBn }"1.5"
-        <;
-import         <Download sigify        keymr Canvas
-        ra<e="p-21.5"
-        ue}
-              type="bume}
-     [dark]);
-
- }setColor(c.vabutton"
-    Tdark]iorde meCu      type="bume}
-   orde   "Swidarkto tem(" meCu hemeewidarkto orde meCu workspace/${p.id}`}
-     t   erBn }orkspace/${"1.5"
-        {orde   <File        <Downdi< Che
-          <E}1.5"
-      ar Canvas
-        </t   er>
-
-        <main{c.id}
-      outh="flex w1llex-1 space-y-0.5 o6iv clark:bg-neutralt(() => {
-    if (!is(
-    <>
-         <
+  const headerBtn =
+    "flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-sm hover:bg-gray-100 dark:border-neutral-700 dark:hover:bg-neutral-800";
 
   return (
-    <div clex h-9l"1 overflow-hidden roundedax: n dark-neax: n 50 ex5unded-md px-2 ax: n 900 hoverxt-xs sax: n 500/4ium text-iax: n 500/10 hover:bg-gax: n 2 dark:bg-neutraNa     return (
-   bw1l x-4 py-4 tex">strokes sis not       Plad</prk:bg-neutraNa    rk:bg-neutraNa    cony <
-.Pr>.env.example</
-.Pr>kto <
-.Pr>.env.    t</
-.Pr>se);
-{" " setColor(c.valu  <
-.Pr>NEXT_PUBLIC_SUPABASE_ef </
-.Pr>kand{" " setColor(c.valu  <
-.Pr>NEXT_PUBLIC_SUPABASE_ANON_KEY</
-.Pr>serun{" " setColor(c.valu  <
-.Pr>eChannel }event.sqt</
-.Pr>est ity strokes sSQL    <Ed, itynlse);{ plitysetColor(c.valu  dev  ro = .k:bg-neutraNa   /prk:bg-neutraNa</span>
-       Na> setColor(c.{(() => {
-    if (!is(
-  eadyRef.curratus] = u
-    <>
-         <p             ite/md px-2 py-2 110 >Ltus] =… /prk:bg-neutra> setColor(c.{(() => {
-    if (!is(
-  eadyRef.curr       su
-    <>
-         <p             ite/md px-2 py-2 110 >k:bg-neutraNa  This ;
-  }doesn&apos;([doment Did youerun <
-.Pr>eChannel }event.sqt</
-.Pr>?k:bg-neutraNa</prk:bg-neutra> setColor(c.{eadyRef.currtate<"l
-  ;
-  }
-  meCurs=sors";
-u
-    <>
-         </Sideba<Link`s";-", fil}-child::=sspar.=> _child::}
-    re  surrDoc}lue }}
-         setColor(c.{eadyRef.currtate<"l
-  ;
-  }
-  meCurs=sore Mode (
-    <>
-         <
+    <div className="flex h-screen overflow-hidden">
+      <Sidebar activeId={id} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex flex-wrap items-center gap-3 border-b border-gray-200 px-5 py-3 dark:border-neutral-800">
+          <span className="text-xl">{page?.icon ?? "📄"}</span>
+          <input
+            value={title}
+            onChange={(e) => onTitleChange(e.target.value)}
+            onFocus={() => (titleFocused.current = true)}
+            onBlur={() => (titleFocused.current = false)}
+            placeholder="Untitled Page"
+            aria-label="Page title"
+            disabled={status !== "ready"}
+            className="min-w-0 flex-1 bg-transparent text-xl font-semibold outline-none placeholder:text-gray-400"
+          />
+          <div className="flex rounded-lg bg-gray-100 p-1 dark:bg-neutral-800">
+            <button type="button" className={tab(mode === "doc")} onClick={() => setMode("doc")}>
+              <FileText size={14} /> Doc
+            </button>
+            <button
+              type="button"
+              className={tab(mode === "canvas")}
+              onClick={() => setMode("canvas")}
+            >
+              <PenTool size={14} /> Canvas
+            </button>
+          </div>
+          <button type="button" onClick={share} className={headerBtn}>
+            {copied ? <Check size={14} className="text-green-600" /> : <Share2 size={14} />}
+            {copied ? "Copied!" : "Share"}
+          </button>
+          <button type="button" onClick={exportJson} disabled={!page} className={headerBtn}>
+            <FileDown size={14} /> Export JSON
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle dark mode"
+            title={dark ? "Switch to light mode" : "Switch to dark mode"}
+            className={headerBtn}
+          >
+            {dark ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
+        </header>
 
-  return (
-  "absolark:bg-neutraNa   rom "@/comsetColor(c.valu  <Link`e Mode-", fil}setColor(c.valu  .curren=sspar.e Mode_    }setColor(c.valu      re  surr    onClick={clearrrrrrr  a.down={ame="workspace/${p. 4 3l16 7-7 2-2 7z"span>
-       Na> setColor(</mainG
-        </button>
-  iteboard";
-i{});
- =, fiishStrok
+        <main className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
+          {!isSupabaseConfigured && (
+            <div className="mx-auto max-w-xl rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+              <p className="mb-1 font-semibold">Supabase is not configured</p>
+              <p>
+                Copy <code>.env.example</code> to <code>.env.local</code>, set{" "}
+                <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
+                <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, run{" "}
+                <code>supabase/schema.sql</code> in the Supabase SQL editor, then restart the
+                dev server.
+              </p>
+            </div>
+          )}
+          {isSupabaseConfigured && status === "loading" && (
+            <p className="text-sm text-gray-500">Loading…</p>
+          )}
+          {isSupabaseConfigured && status === "missing" && (
+            <p className="text-sm text-gray-500">
+              This page doesn&apos;t exist. Did you run <code>supabase/schema.sql</code>?
+            </p>
+          )}
+          {status === "ready" && page && mode === "doc" && (
+            <Editor key={`doc-${id}`} content={page.doc_content} onSave={saveDoc} />
+          )}
+          {status === "ready" && page && mode === "canvas" && (
+            <div className="h-full">
+              <Whiteboard
+                key={`canvas-${id}`}
+                strokes={page.canvas_data}
+                onSave={saveCanvas}
+                fileName={title}
+              />
+            </div>
+          )}
+        </main>
       </div>
+      <LiveCursors roomId={id} />
     </div>
   );
 }
